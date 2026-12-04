@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICM Runner — pixel sprites (stage 2)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #ffffff;
+    color: #232136;
+    font-family: "Courier New", monospace;
+    padding: 32px 24px 64px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  header { border-bottom: 4px solid #232136; padding-bottom: 16px; margin-bottom: 8px; }
+  h1 { font-size: 28px; letter-spacing: 2px; }
+  h1 .accent { color: #f08c28; }
+  .sub { color: #5a6988; margin-top: 6px; font-size: 14px; }
+  h2 {
+    font-size: 18px; letter-spacing: 1px; margin: 36px 0 4px;
+    background: #232136; color: #f2d13d; display: inline-block; padding: 4px 12px;
+  }
+  .section-note { color: #5a6988; font-size: 13px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .card {
+    border: 3px solid #232136;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 4px 4px 0 #c9c9d4;
+  }
+  .card .frame {
+    min-height: 130px;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      repeating-conic-gradient(#eeeef2 0% 25%, #ffffff 0% 50%) 0 0 / 16px 16px;
+    border: 1px dashed #c9c9d4;
+    margin-bottom: 10px;
+    padding: 8px;
+  }
+  .card img { image-rendering: pixelated; image-rendering: crisp-edges; }
+  .card .name { font-weight: bold; font-size: 14px; }
+  .card .file { color: #5a6988; font-size: 11px; }
+  .card .desc { font-size: 12px; color: #444; margin-top: 6px; }
+  .palette { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .sw { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+  .sw i { width: 20px; height: 20px; border: 2px solid #232136; display: inline-block; }
+  footer { margin-top: 48px; border-top: 4px solid #232136; padding-top: 12px; font-size: 12px; color: #5a6988; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ICM <span class="accent">RUNNER</span> — pixel sprites</h1>
+  <div class="sub">Stage 2: graphics. A service engineer runs to fix a customer's machine — feed mill, silos, conveyors and PLCs. Style: pixel-art, 8–14 colour palette. All in-game text in English.</div>
+</header>
+
+<h2>BRANDING</h2>
+<div class="section-note">Company identity, pixel style — shown on the title screen and every job brief.</div>
+<div class="grid">
+  <div class="card"><div class="frame"><img src="sprites/logo_icm.png" style="width:160px"></div><div class="name">ICM logo</div><div class="file">logo_icm.png (23×9)</div><div class="desc">Green pixel letters with dark outline — title screen + job briefs</div></div>
+</div>
+
+<h2>HERO</h2>
+<div class="section-note">ICM service engineer: orange helmet, hi-vis vest. Run (2 frames), jump, duck, plus a crash animation (trip → wiped out).</div>
+<div class="grid">
+  <div class="card"><div class="frame"><img src="sprites/hero_run1.png" style="width:70px"></div><div class="name">Run — frame 1</div><div class="file">hero_run1.png (14×18)</div><div class="desc">Leg forward — alternates with frame 2</div></div>
+  <div class="card"><div class="frame"><img src="sprites/hero_run2.png" style="width:70px"></div><div class="name">Run — frame 2</div><div class="file">hero_run2.png (14×18)</div><div class="desc">Second step phase</div></div>
+  <div class="card"><div class="frame"><img src="sprites/hero_jump.png" style="width:70px"></div><div class="name">Jump</div><div class="file">hero_jump.png (14×14)</div><div class="desc">Legs tucked, arms out</div></div>
+  <div class="card"><div class="frame"><img src="sprites/hero_duck.png" style="width:95px"></div><div class="name">Duck</div><div class="file">hero_duck.png (19×11)</div><div class="desc">Slides under seagulls and drones</div></div>
+  <div class="card"><div class="frame"><img src="sprites/hero_fall1.png" style="width:85px"></div><div class="name">Trip</div><div class="file">hero_fall1.png (17×11)</div><div class="desc">Crash frame — arms up, off balance</div></div>
+  <div class="card"><div class="frame"><img src="sprites/hero_fall2.png" style="width:115px"></div><div class="name">Wiped out</div><div class="file">hero_fall2.png (24×7)</div><div class="desc">Flat on the ground, stars overhead — game over</div></div>
+</div>
+
+<h2>LOW OBSTACLES — JUMP</h2>
+<div class="section-note">The "cacti". Different widths = different jump timing.</div>
+<div class="grid">
+  <div class="card"><div class="frame"><img src="sprites/worek.png" style="width:75px"></div><div class="name">Feed bag</div><div class="file">worek.png (14×12)</div><div class="desc">Basic obstacle — folded corners, label</div></div>
+  <div class="card"><div class="frame"><img src="sprites/worki_stos.png" style="width:115px"></div><div class="name">Bag stack</div><div class="file">worki_stos.png (22×14)</div><div class="desc">The "tall cactus" — needs a full jump</div></div>
+  <div class="card"><div class="frame"><img src="sprites/kontener.png" style="width:150px"></div><div class="name">RAW MATERIAL container</div><div class="file">kontener.png (52×19)</div><div class="desc">Wide raw-material bin — jump early</div></div>
+  <div class="card"><div class="frame"><img src="sprites/szafa_plc.png" style="width:80px"></div><div class="name">PLC cabinet</div><div class="file">szafa_plc.png (16×13)</div><div class="desc">Open door, coloured wiring, HMI screen</div></div>
+  <div class="card"><div class="frame"><img src="sprites/waga.png" style="width:110px"></div><div class="name">Platform scale</div><div class="file">waga.png (19×11)</div><div class="desc">Weighing plate with display pole</div></div>
+  <div class="card"><div class="frame"><img src="sprites/wlaz.png" style="width:120px"></div><div class="name">Intake pit</div><div class="file">wlaz.png (20×8)</div><div class="desc">Open grain intake with grate and hazard stripe</div></div>
+  <div class="card"><div class="frame"><img src="sprites/przenosnik.png" style="width:130px"></div><div class="name">Broken conveyor</div><div class="file">przenosnik.png (22×10)</div><div class="desc">Snapped belt, torn ends hanging, sparks</div></div>
+</div>
+
+<h2>FLOOR BELTS — SPEED ZONES</h2>
+<div class="section-note">Step on a moving belt: green arrows double your speed, red arrows drag you to half. Adds route tactics, not just jumping.</div>
+<div class="grid">
+  <div class="card"><div class="frame"><img src="sprites/tasma_boost.png" style="width:150px"></div><div class="name">Boost belt</div><div class="file">tasma_boost.png (24×8)</div><div class="desc">Green chevrons — runs with you, 2× speed</div></div>
+  <div class="card"><div class="frame"><img src="sprites/tasma_slow.png" style="width:150px"></div><div class="name">Drag belt</div><div class="file">tasma_slow.png (24×8)</div><div class="desc">Red chevrons against you — 2× slower, jump off fast</div></div>
+</div>
+
+<h2>HIGH OBSTACLES — DUCK</h2>
+<div class="section-note">The "pterodactyls". Two flight heights — duck or run under.</div>
+<div class="grid">
+  <div class="card"><div class="frame"><img src="sprites/mewa1.png" style="width:100px"></div><div class="name">Seagull — wings up</div><div class="file">mewa1.png (18×8)</div><div class="desc">Irish seagull, flap frame 1</div></div>
+  <div class="card"><div class="frame"><img src="sprites/mewa2.png" style="width:100px"></div><div class="name">Seagull — wings down</div><div class="file">mewa2.png (16×8)</div><div class="desc">Flap frame 2</div></div>
+  <div class="card"><div class="frame"><img src="sprites/dron.png" style="width:110px"></div><div class="name">Inspection drone</div><div class="file">dron.png (20×9)</div><div class="desc">4 rotors, beacon — fast and low</div></div>
+</div>
+
+<h2>POWER-UPS</h2>
+<div class="section-note">Pickups along the run — bonuses and score multipliers.</div>
+<div class="grid">
+  <div class="card"><div class="frame"><img src="sprites/kawa.png" style="width:70px"></div><div class="name">Coffee</div><div class="file">kawa.png (12×10)</div><div class="desc">Engineer fuel — speed boost</div></div>
+  <div class="card"><div class="frame"><img src="sprites/klucz.png" style="width:70px"></div><div class="name">Spanner</div><div class="file">klucz.png (11×15)</div><div class="desc">Bonus points for tools</div></div>
+  <div class="card"><div class="frame"><img src="sprites/zlecenie.png" style="width:70px"></div><div class="name">Service order</div><div class="file">zlecenie.png (12×10)</div><div class="desc">Score multiplier / extra life</div></div>
+  <div class="card"><div class="frame"><img src="sprites/modul_plc.png" style="width:80px"></div><div class="name">PLC module</div><div class="file">modul_plc.png (12×8)</div><div class="desc">BOM job part — collect what the client ordered; spares pay a bonus (rev 5)</div></div>
+  <div class="card"><div class="frame"><img src="sprites/kabel.png" style="width:80px"></div><div class="name">cable spool</div><div class="file">kabel.png (12×8)</div><div class="desc">BOM job part from level 3 — green coil with connector</div></div>
+  <div class="card"><div class="frame"><img src="sprites/czujnik.png" style="width:80px"></div><div class="name">sensor</div><div class="file">czujnik.png (10×9)</div><div class="desc">BOM job part from level 4 — probe with LED and antenna</div></div>
+  <div class="card"><div class="frame"><img src="sprites/pcb.png" style="width:80px"></div><div class="name">PCB</div><div class="file">pcb.png (12×8)</div><div class="desc">BOM job part from level 5 — board with chip and gold pins</div></div>
+  <div class="card"><div class="frame"><img src="sprites/modul_plc_zly.png" style="width:80px"></div><div class="name">faulty PLC</div><div class="file">modul_plc_zly.png (12×8)</div><div class="desc">trap part — red, cracked, white X; costs a good part (-1, clamped at 0)</div></div>
+  <div class="card"><div class="frame"><img src="sprites/kabel_zly.png" style="width:80px"></div><div class="name">faulty cable</div><div class="file">kabel_zly.png (12×8)</div><div class="desc">trap part — dodge it</div></div>
+  <div class="card"><div class="frame"><img src="sprites/czujnik_zly.png" style="width:80px"></div><div class="name">faulty sensor</div><div class="file">czujnik_zly.png (10×9)</div><div class="desc">trap part — dodge it</div></div>
+  <div class="card"><div class="frame"><img src="sprites/pcb_zly.png" style="width:80px"></div><div class="name">faulty PCB</div><div class="file">pcb_zly.png (12×8)</div><div class="desc">trap part — dodge it</div></div>
+</div>
+
+<h2>THE CLIENT'S MACHINE</h2>
+<div class="section-note">The finish line of every job. Red lamp blinks while broken, turns green after the repair — then the victory jump.</div>
+<div class="grid">
+  <div class="card"><div class="frame"><img src="sprites/maszyna.png" style="width:130px"></div><div class="name">Broken machine</div><div class="file">maszyna.png (26×22)</div><div class="desc">Hopper, control panel, gauge, fault lightning — status lamp drawn by the game (red/green)</div></div>
+</div>
+
+<h2>HUD — LIVES & ENERGY</h2>
+<div class="section-note">Hearts for lives, energy bar for boost — both drawn in the same palette.</div>
+<div class="grid">
+  <div class="card"><div class="frame"><img src="sprites/serce.png" style="width:70px"></div><div class="name">Heart</div><div class="file">serce.png (10×7)</div><div class="desc">Life — start with 2–3, lose one per crash</div></div>
+  <div class="card"><div class="frame"><img src="sprites/energia_pasek.png" style="width:150px"></div><div class="name">Energy bar</div><div class="file">energia_pasek.png (20×4)</div><div class="desc">Fills from coffee, drains on boost</div></div>
+  <div class="card"><div class="frame"><img src="sprites/piorun.png" style="width:60px"></div><div class="name">Energy bolt</div><div class="file">piorun.png (8×7)</div><div class="desc">Icon next to the bar</div></div>
+</div>
+
+<h2>BACKGROUND (PARALLAX)</h2>
+<div class="section-note">Layers scroll at different speeds — silos far away, ground fastest.</div>
+<div class="grid">
+  <div class="card"><div class="frame"><img src="sprites/silos.png" style="width:85px"></div><div class="name">Grain silo</div><div class="file">silos.png (14×17)</div><div class="desc">The feed-mill landmark, side ladder</div></div>
+  <div class="card"><div class="frame"><img src="sprites/silos_big.png" style="width:95px"></div><div class="name">Grain silo — BIG</div><div class="file">silos_big.png (20×30)</div><div class="desc">Monumental version for the skyline (rev 3)</div></div>
+  <div class="card"><div class="frame"><img src="sprites/ciezarowka.png" style="width:150px"></div><div class="name">Feed truck</div><div class="file">ciezarowka.png (27×12)</div><div class="desc">Passes in the middle layer</div></div>
+  <div class="card"><div class="frame"><img src="sprites/chmura.png" style="width:110px"></div><div class="name">Cloud</div><div class="file">chmura.png (20×5)</div><div class="desc">Irish weather included</div></div>
+  <div class="card"><div class="frame"><img src="sprites/podloze.png" style="width:200px"></div><div class="name">Ground tile</div><div class="file">podloze.png (32×7)</div><div class="desc">Concrete + hazard stripe, loops seamlessly</div></div>
+</div>
+
+<h2>PALETTE</h2>
+<div class="palette">
+  <span class="sw"><i style="background:#232136"></i>#232136 outline</span>
+  <span class="sw"><i style="background:#f08c28"></i>#f08c28 helmet / beak</span>
+  <span class="sw"><i style="background:#f2d13d"></i>#f2d13d hi-vis</span>
+  <span class="sw"><i style="background:#2e3a67"></i>#2e3a67 navy</span>
+  <span class="sw"><i style="background:#8b9bb4"></i>#8b9bb4 steel</span>
+  <span class="sw"><i style="background:#5a6988"></i>#5a6988 dark steel</span>
+  <span class="sw"><i style="background:#decea8"></i>#decea8 bag canvas</span>
+  <span class="sw"><i style="background:#d84a4a"></i>#d84a4a red</span>
+  <span class="sw"><i style="background:#57c8e8"></i>#57c8e8 screens</span>
+  <span class="sw"><i style="background:#4a9e4a"></i>#4a9e4a agri green</span>
+</div>
+
+<footer>
+  ICM Runner — sprite sheet, rev 4 (levels 1–10: cable/sensor/PCB parts + red faulty variants). Sprites drawn pixel by pixel, ready for the game.<br>
+  The game is live: <a href="index.html" style="color:#f08c28">PLAY ICM RUNNER</a>
+</footer>
+
+</body>
+</html>
